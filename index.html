@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ใบเสนอราคา | GAZADEV × MTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: { sans: ['Kanit', 'system-ui', 'sans-serif'] },
+                extend: {
+                    colors: {
+                        brand: '#2563eb',
+                        ink: '#0f172a'
+                    },
+                    boxShadow: {
+                        card: '0 10px 30px -12px rgba(2,6,23,.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* -------- Screen polish -------- */
+        html,
+        body {
+            background: #f6f8fb
+        }
+
+        .container-narrow {
+            max-width: 980px
+        }
+
+        .seg input:checked+label {
+            background: #111827;
+            color: #fff;
+            box-shadow: inset 0 0 0 1px #111827;
+        }
+
+        .seg label {
+            transition: .2s ease
+        }
+
+        .badge {
+            border: 1px solid #e5e7eb;
+            background: #f9fafb
+        }
+
+        /* Sticky summary (screen only) */
+        @media screen {
+            #summaryBar {
+                position: sticky;
+                top: 10px;
+                z-index: 30
+            }
+        }
+
+        /* -------- Print layout (A4) -------- */
+        @page {
+            size: A4;
+            margin: 14mm 12mm
+        }
+
+        @media print {
+
+            html,
+            body {
+                background: #fff
+            }
+
+            .no-print {
+                display: none !important
+            }
+
+            .card,
+            .paper {
+                box-shadow: none !important;
+                border-color: #e5e7eb !important
+            }
+
+            .section-title {
+                color: #111827 !important
+            }
+
+            #summaryBar {
+                position: static !important
+            }
+
+            .print-break {
+                page-break-before: always
+            }
+
+            .watermark {
+                opacity: .05 !important
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none
+            }
+        }
+
+        /* Subtle watermark */
+        .watermark {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(600px 600px at 70% -10%, #2563eb25 0%, transparent 60%),
+                radial-gradient(500px 500px at -10% 80%, #11182715 0%, transparent 60%);
+            filter: saturate(120%);
+        }
+    </style>
+</head>
+
+<body class="text-ink/90">
+    <div class="watermark"></div>
+
+    <main class="mx-auto container-narrow p-4 sm:p-6 relative">
+        <!-- Header -->
+        <header class="paper rounded-2xl border bg-white shadow-card ring-1 ring-black/5">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between px-5 py-6">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="h-9 w-9 rounded-xl bg-brand/10 text-brand grid place-items-center">
+                            <!-- logo mark -->
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 12a9 9 0 1 1 18 0A9 9 0 0 1 3 12Zm5 0 4 4 4-4-4-4-4 4Z" />
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-bold tracking-tight">ใบเสนอราคา (Quotation)</h1>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1">GAZADEV × MTECH • ฉบับสำหรับพิจารณาราคา</p>
+                </div>
+
+                <div class="no-print flex items-center gap-2">
+                    <button onclick="window.print()"
+                        class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M6 9V2h12v7H6Zm10-5H8v3h8V4Zm4 10v6h-4v2H8v-2H4v-6h16Zm-6 6v-2H10v2h4Zm4-6H6v4h2v-2h8v2h2v-4Z" />
+                        </svg>
+                        พิมพ์/บันทึก PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid gap-4 border-t px-5 py-5 sm:grid-cols-2">
+                <div class="rounded-xl border p-4 bg-white/60">
+                    <div class="text-xs text-slate-500">ผู้เสนอราคา</div>
+                    <div class="font-semibold">GAZADEV — มิน (Techlead)</div>
+                    <div class="text-sm">pattarapon9473@gmail.com • 083-157-5195</div>
+                    <div class="mt-2 inline-flex items-center gap-2 text-xs badge rounded-lg px-2 py-1">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2 2 7l10 5 10-5-10-5Zm0 7L2 4v13l10 5 10-5V4l-10 5Z" />
+                        </svg>
+                        โครงการ: MTECH Intelligent Supply & Service
+                    </div>
+                </div>
+                <div class="rounded-xl border p-4 bg-white/60">
+                    <div class="text-xs text-slate-500">ลูกค้า</div>
+                    <div class="font-semibold">MTECH Intelligent Supply & Service</div>
+                    <div class="text-sm">วันที่ <span id="docDate"></span></div>
+                    <div class="mt-2 text-xs text-slate-500">อายุข้อเสนอ: 30 วันนับจากวันที่เอกสาร</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Package / controls -->
+        <section class="mt-6 grid gap-4 sm:grid-cols-3">
+            <div class="card rounded-2xl border bg-white p-4 shadow-card">
+                <div class="text-xs font-medium text-slate-500 mb-2">แพ็กเกจ</div>
+                <div class="seg grid grid-cols-1 gap-2">
+                    <!-- radio pills injected by JS -->
+                    <div id="packagePills" class="grid grid-cols-1 sm:grid-cols-1 gap-2"></div>
+                </div>
+                <div id="pkgDesc" class="mt-3 text-xs text-slate-500"></div>
+            </div>
+
+            <div class="card rounded-2xl border bg-white p-4 shadow-card">
+                <div class="text-xs font-medium text-slate-500 mb-2">สกุลเงิน</div>
+                <div class="grid grid-cols-2 gap-2 no-print">
+                    <button data-cur="THB" class="curbtn rounded-lg border px-3 py-2 text-sm font-medium">THB
+                        (฿)</button>
+                    <button data-cur="USD" class="curbtn rounded-lg border px-3 py-2 text-sm font-medium">USD
+                        ($)</button>
+                </div>
+                <div class="mt-3 text-xs text-slate-500">เรตโดยประมาณ: <span id="rateText">1 USD ≈ ฿37</span></div>
+            </div>
+
+            <div id="summaryBar" class="card rounded-2xl border bg-white p-4 shadow-card">
+                <div class="flex items-center justify-between">
+                    <div class="text-xs font-medium text-slate-500">รวมก่อน Buffer</div>
+                    <div id="subtotal" class="text-lg font-bold">฿0</div>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                    <label class="inline-flex items-center gap-2 text-xs no-print">
+                        <input id="withBuffer" type="checkbox" class="h-4 w-4" checked />
+                        รวม Buffer 15% (กันความเสี่ยง)
+                    </label>
+                    <div id="buffer" class="text-amber-600 font-semibold">฿0</div>
+                </div>
+                <div class="mt-3 border-t pt-3 flex items-center justify-between">
+                    <div class="text-xs font-semibold text-slate-500">ราคารวมสุทธิ</div>
+                    <div id="grand" class="text-2xl font-extrabold text-brand">฿0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section class="mt-6 paper overflow-hidden rounded-2xl border bg-white shadow-card">
+            <div class="px-5 py-4 flex items-center justify-between">
+                <h2 class="section-title text-base font-semibold">สรุปรายการงาน (Scope & Pricing)</h2>
+                <div class="text-xs text-slate-500">จัดกลุ่ม: Phase → Module → Feature</div>
+            </div>
+            <div class="max-h-[60vh] overflow-auto border-t">
+                <table class="min-w-full text-sm">
+                    <thead class="sticky top-0 bg-slate-50 text-slate-600 z-10">
+                        <tr class="border-b">
+                            <th class="px-4 py-3 text-left w-[16%]">Phase</th>
+                            <th class="px-4 py-3 text-left w-[20%]">Module</th>
+                            <th class="px-4 py-3 text-left">Feature</th>
+                            <th class="px-4 py-3 text-left w-[32%]">เหตุผล / ความเสี่ยง</th>
+                            <th class="px-4 py-3 text-right w-[14%]">ราคา</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody" class="divide-y">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="paper rounded-2xl border bg-white p-5 shadow-card">
+                <h3 class="text-sm font-semibold">เงื่อนไขราคา (Commercial Terms)</h3>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-700 leading-6">
+                    <li>รวม: ออกแบบ/พัฒนา/ทดสอบ UAT/คู่มือย่อ</li>
+                    <li>ไม่รวม: โดเมน/โฮสติ้ง/เกตเวย์/บริการภายนอก</li>
+                    <li>รอบแก้ไขมาตรฐาน 2 รอบ (เกินคิดตามจริง)</li>
+                    <li>ราคาใช้ได้ 30 วันนับจากวันที่เอกสาร</li>
+                </ul>
+            </div>
+            <div class="paper rounded-2xl border bg-white p-5 shadow-card">
+                <h3 class="text-sm font-semibold">แนวทางลดความเสี่ยง (Risk Controls)</h3>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-700 leading-6">
+                    <li>กำหนด Acceptance Criteria ชัดเจนทุก Feature</li>
+                    <li>ทดสอบข้ามอุปกรณ์/เบราว์เซอร์ก่อนส่ง UAT</li>
+                    <li>สำรองข้อมูลรายวัน + เก็บ Log/Monitor</li>
+                    <li>แบ่งเฟส: Foundation → Automation → ERP</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <footer class="mt-6 text-center text-xs text-slate-500">
+            Buffer 15% ช่วยรับมือกรณีงานปริมาณมาก/เปลี่ยนแปลงฉุกเฉินโดยไม่กระทบกำหนดส่ง
+        </footer>
+
+        <!-- Print page break example (uncomment if scope ยาว) -->
+        <!-- <div class="print-break"></div> -->
+
+    </main>
+
+    <script>
+        // ---------- Data ----------
+        const rows = [
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'WordPress CMS Setup (Showcase)', Price: 1500, Why: 'ตั้งค่า CMS ให้แก้ไขเองได้', Risk: 'ปลั๊กอินชนกัน → ใช้มาตรฐาน', Group: 'Option A: Web Showcase (6,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Responsive Design', Price: 1500, Why: 'เหมาะมือถือ/แท็บเล็ต', Risk: 'จอเฉพาะเพี้ยน → ทดสอบ', Group: 'Option A: Web Showcase (6,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Basic Pages (Home, About, Contact)', Price: 1500, Why: 'แนะนำองค์กร+ติดต่อกลับ', Risk: 'สแปมฟอร์ม → reCAPTCHA', Group: 'Option A: Web Showcase (6,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Total for Option A (PM/QA/SEO)', Price: 1500, Why: 'รวม PM/QA/SEO พื้นฐาน', Risk: 'โหลดช้า → CDN/Cache', Group: 'Option A: Web Showcase (6,000 THB)' },
+
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Public Pages (Home, About, Services)', Price: 10000, Why: 'ภาพลักษณ์/บริการ', Risk: 'คอนเทนต์ล่าช้า', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Contact Page', Price: 2000, Why: 'ฟอร์ม/แผนที่', Risk: 'ตกหล่น → แจ้งเตือน', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.1 Public Website', Feature: 'Professional Design', Price: 3000, Why: 'ดีไซน์มืออาชีพ', Risk: 'คาดหวังต่าง → Moodboard', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.2 RFQ System', Feature: 'RFQ Form (Email/DB)', Price: 5000, Why: 'ติดตามคำขอราคา', Risk: 'ข้อมูลผิด/สแปม → Validate', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.3 Admin Backend', Feature: 'Admin Login & Dashboard', Price: 10000, Why: 'ศูนย์กลาง RFQ', Risk: 'สิทธิ์ผิด → RBAC/Audit', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.4 CMS', Feature: 'CRUD - Services/Products', Price: 10000, Why: 'อัปเดตเองได้', Risk: 'ข้อมูลไม่สม่ำเสมอ → Draft', Group: 'Option B: RFQ Hub (45,000 THB)' },
+            { Phase: 'Phase 1: Foundation', Module: '1.5 Foundation', Feature: 'Scalable Architecture', Price: 5000, Why: 'พร้อมต่อยอด ERP', Risk: 'เชื่อมยาก → API/Version', Group: 'Option B: RFQ Hub (45,000 THB)' },
+
+            { Phase: 'Phase 2: Automation', Module: '2.1 Booking System', Feature: 'Automated Booking/Scheduling', Price: 40000, Why: 'ลดภาระคิว', Risk: 'ชนคิว → Lock', Group: 'Phase 2: Automation (90,000 THB)' },
+            { Phase: 'Phase 2: Automation', Module: '2.2 Payment Gateway', Feature: 'Payment Integration (QR/Omise)', Price: 50000, Why: 'จ่ายสะดวก', Risk: 'ล้มเหลว → Retry/Verify', Group: 'Phase 2: Automation (90,000 THB)' },
+
+            { Phase: 'Phase 3: ERP', Module: '3.1 Inventory', Feature: 'สต็อก Real-time', Price: 200000, Why: 'ลดของขาด/ค้าง', Risk: 'ความแม่น → Barcode', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.2 Accounting', Feature: 'บัญชีตามมาตรฐาน', Price: 250000, Why: 'งบทดลองครบ', Risk: 'ข้อกำหนดเปลี่ยน', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.3 Invoicing', Feature: 'ออกใบวางบิล/กำกับ', Price: 150000, Why: 'ควบคุมลูกหนี้', Risk: 'ซ้ำ/ผิด → Running', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.4 Payment/Receive', Feature: 'จ่าย-รับ/กระทบยอด', Price: 100000, Why: 'กระแสเงินสด', Risk: 'ไม่ตรงแบงก์ → 2-way', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.5 CRM/Lead', Feature: 'Pipeline/กิจกรรม', Price: 150000, Why: 'เพิ่มโอกาสขาย', Risk: 'ซ้ำ/หาย → Merge', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.6 Alerts', Feature: 'ระบบแจ้งเตือน', Price: 50000, Why: 'ไม่พลาดเหตุสำคัญ', Risk: 'ล้น → Threshold', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+            { Phase: 'Phase 3: ERP', Module: '3.7 Integration', Feature: 'เชื่อมต่อ/รายงาน', Price: 100000, Why: 'ต่อยอดระบบ', Risk: 'API ล่ม → Retry', Group: 'Phase 3: Full ERP (1,000,000 THB)' },
+        ];
+
+        // ---------- DOM ----------
+        const $ = id => document.getElementById(id);
+        const tbody = $('tbody');
+        const withBuffer = $('withBuffer');
+        const subtotalEl = $('subtotal');
+        const bufferEl = $('buffer');
+        const grandEl = $('grand');
+        const docDate = $('docDate');
+        const packagePills = $('packagePills');
+        const pkgDesc = $('pkgDesc');
+
+        docDate.textContent = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Currency
+        let currency = 'THB';
+        let rateTHBperUSD = 37;
+        const FMT = {
+            THB: new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', minimumFractionDigits: 0 }),
+            USD: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 })
+        };
+        const toCur = v => currency === 'USD' ? Math.round(v / rateTHBperUSD) : v;
+        const fmt = v => FMT[currency].format(v);
+        document.querySelectorAll('.curbtn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.curbtn').forEach(b => b.classList.remove('bg-ink', 'text-white'));
+                e.currentTarget.classList.add('bg-ink', 'text-white');
+                currency = e.currentTarget.dataset.cur;
+                $('rateText').textContent = currency === 'USD' ? '1 USD ≈ ฿' + rateTHBperUSD : '1 USD ≈ ฿' + rateTHBperUSD;
+                render();
+            })
+        });
+        // default highlight THB
+        document.querySelector('.curbtn[data-cur="THB"]').classList.add('bg-ink', 'text-white');
+
+        // Packages → segmented radios
+        const groups = [...new Set(rows.map(r => r.Group))];
+        let selectedGroup = 'Option B: RFQ Hub (45,000 THB)';
+        const groupDescriptions = {
+            'Option A: Web Showcase (6,000 THB)': 'เว็บไซต์แสดงผลงานแบบรวดเร็ว เหมาะเปิดตัวแบรนด์และติดต่อกลับ',
+            'Option B: RFQ Hub (45,000 THB)': 'ศูนย์รวมคำขอใบเสนอราคา (RFQ) + แอดมินแบ็กเอนด์ พร้อมขยายในอนาคต',
+            'Phase 2: Automation (90,000 THB)': 'ระบบอัตโนมัติหลัก: จองคิว + เกตเวย์ชำระเงิน',
+            'Phase 3: Full ERP (1,000,000 THB)': 'โซลูชัน ERP ครบวงจร: คลัง บัญชี ใบวางบิล รับ-จ่าย CRM และอินทิเกรชัน'
+        };
+        function buildPills() {
+            packagePills.innerHTML = '';
+            groups.forEach((g, idx) => {
+                const id = 'pkg_' + idx;
+                const wrap = document.createElement('div');
+                wrap.className = 'flex';
+                wrap.innerHTML = `
+          <input class="hidden" type="radio" name="pkg" id="${id}" ${g === selectedGroup ? 'checked' : ''}>
+          <label for="${id}" class="w-full cursor-pointer rounded-xl border px-3 py-2 text-sm font-medium flex items-center justify-between">
+            <span>${g}</span>
+            <span class="ml-3 text-xs text-slate-500">${groupDescriptions[g] || ''}</span>
+          </label>
+        `;
+                const input = wrap.querySelector('input');
+                input.addEventListener('change', () => { selectedGroup = g; render(); });
+                packagePills.appendChild(wrap);
+            });
+            pkgDesc.textContent = groupDescriptions[selectedGroup] || '';
+        }
+        buildPills();
+
+        // Helpers
+        const groupBy = (arr, k) => arr.reduce((a, x) => ((a[x[k]] ??= []).push(x), a), {});
+        function phaseRow(label) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="5" class="bg-slate-100/80 font-semibold px-4 py-2">${label}</td>`;
+            return tr;
+        }
+        function moduleSubtotal(label, sumTHB) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="4" class="px-4 py-2 text-right text-slate-600">Subtotal — ${label}</td>
+                      <td class="px-4 py-2 text-right font-semibold">${fmt(toCur(sumTHB))}</td>`;
+            return tr;
+        }
+
+        function render() {
+            // totals
+            const data = rows.filter(r => r.Group === selectedGroup);
+            const subtotalTHB = data.reduce((s, x) => s + (x.Price || 0), 0);
+            const subtotal = toCur(subtotalTHB);
+            const buffer = withBuffer.checked ? Math.round(subtotal * 0.15) : 0;
+            const grand = subtotal + buffer;
+            subtotalEl.textContent = fmt(subtotal);
+            bufferEl.textContent = fmt(buffer);
+            grandEl.textContent = fmt(grand);
+
+            // table
+            tbody.innerHTML = '';
+            const byPhase = groupBy(data, 'Phase');
+            Object.entries(byPhase).forEach(([phase, items]) => {
+                tbody.appendChild(phaseRow(phase));
+                const byModule = groupBy(items, 'Module');
+                Object.entries(byModule).forEach(([mod, feats]) => {
+                    feats.forEach(it => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-slate-50/60';
+                        tr.innerHTML = `
+              <td class="px-4 py-2 align-top">${phase}</td>
+              <td class="px-4 py-2 align-top">${mod}</td>
+              <td class="px-4 py-2 align-top">
+                <div class="font-semibold">${it.Feature}</div>
+              </td>
+              <td class="px-4 py-2 align-top">
+                <div>เหตุผล: ${it.Why || '-'}</div>
+                <div class="text-slate-500">ความเสี่ยง: ${it.Risk || '-'}</div>
+              </td>
+              <td class="px-4 py-2 text-right font-semibold">${fmt(toCur(it.Price || 0))}</td>
+            `;
+                        tbody.appendChild(tr);
+                    });
+                    const modSumTHB = feats.reduce((s, x) => s + (x.Price || 0), 0);
+                    tbody.appendChild(moduleSubtotal(mod, modSumTHB));
+                });
+            });
+
+            // pills desc
+            pkgDesc.textContent = groupDescriptions[selectedGroup] || '';
+        }
+
+        // Events
+        withBuffer.addEventListener('change', render);
+
+        // Init
+        render();
+    </script>
+</body>
+
+</html>
